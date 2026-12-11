@@ -27,20 +27,31 @@ test.describe('Monitored assets listing', () => {
         await expect(page.getByTestId('fault-form')).toBeVisible();
     });
 
+    test('shows a location label on every asset card', async ({ page }) => {
+        await page.goto('/');
+        const locationLabels = page.getByTestId('asset-card').getByTestId('asset-location');
+        await expect(locationLabels).toHaveCount(expectedAssetCount);
+    });
+
     for (const { name, location } of [
         { name: 'Noordhaven Tunnel', location: 'Rotterdam, Zuid-Holland' },
         { name: 'Spoorhaven Lift Bridge', location: 'Leiden, Zuid-Holland' },
     ]) {
-        test(`keeps ${name} location on details, not starter cards`, async ({ page }) => {
-            await page.goto('/');
+        test(`shows ${name} location on its card and details page`, async ({ page }) => {
             const card = page.getByTestId('asset-card').filter({
                 has: page.getByRole('heading', { name, exact: true }),
             });
 
-            await expect(card).toBeVisible();
-            await expect(card.getByText(location, { exact: true })).toHaveCount(0);
-            await card.click();
-            await expect(page.getByText(location, { exact: true })).toBeVisible();
+            await test.step('card on the list page shows the location label', async () => {
+                await page.goto('/');
+                await expect(card).toBeVisible();
+                await expect(card.getByTestId('asset-location')).toHaveText(location);
+            });
+
+            await test.step('detail page shows the same location', async () => {
+                await card.click();
+                await expect(page.getByText(location, { exact: true })).toBeVisible();
+            });
         });
     }
 

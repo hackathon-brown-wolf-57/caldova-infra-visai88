@@ -30,6 +30,7 @@ const { asset } = Astro.props;
             <Tag color="blue" data-testid="asset-type">{asset.type}</Tag>
             <Tag color={statusTagColor(asset.status)} data-testid="asset-status">{asset.status}</Tag>
             {asset.vital && <Tag color="slate">Vital</Tag>}
+            <Tag color="blue" data-testid="asset-location">{asset.location}</Tag>
         </div>
 
         <p class="text-slate-400 mb-4 text-sm line-clamp-3" data-testid="asset-summary">
