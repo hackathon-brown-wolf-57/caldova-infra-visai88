@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+export const prerender = true;
+---
+
+<Layout title="Fault report received — Caldova Infra">
+  <div class="py-16 max-w-2xl text-center mx-auto" data-testid="thanks">
+    <h1 class="text-3xl font-bold text-slate-100 mb-4">Fault report received</h1>
+    <p class="text-slate-400 mb-8">
+      Thank you. The control room has logged your report and will assess it
+      against the asset's maintenance plan. If anyone is in danger, call 112.
+    </p>
+    <a
+      href="/"
+      class="inline-flex items-center justify-center rounded-lg font-medium bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 transition-colors"
+    >
+      Back to assets
+    </a>
+  </div>
+</Layout>

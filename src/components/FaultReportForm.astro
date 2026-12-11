@@ -1,0 +1,112 @@
+---
+import { FAULT_CATEGORIES } from '../types/fault-report';
+
+interface Props {
+    /** Content-collection slug of the asset the fault is reported for. */
+    assetId: string;
+}
+
+const { assetId } = Astro.props;
+---
+
+<form
+    method="POST"
+    action="/api/report-fault"
+    class="mt-8 bg-slate-800/60 border border-slate-700/50 rounded-xl p-6"
+    data-testid="fault-form"
+>
+    <h2 class="text-xl font-semibold text-slate-100 mb-1">Report a fault</h2>
+    <p class="text-sm text-slate-400 mb-4">
+        Noticed something wrong at this asset? Let the control room know — no
+        account or login required. If anyone is in danger, call 112 first.
+    </p>
+
+    <input type="hidden" name="assetId" value={assetId} />
+
+    <div class="mb-4">
+        <label for="reporterName" class="block text-sm font-medium text-slate-200 mb-1">
+            Your name
+        </label>
+        <input
+            id="reporterName"
+            name="reporterName"
+            type="text"
+            required
+            maxlength="200"
+            autocomplete="name"
+            class="w-full rounded-lg bg-slate-900 border border-slate-700 text-slate-100 p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            data-testid="fault-name"
+        />
+    </div>
+
+    <div class="mb-4">
+        <label for="reporterEmail" class="block text-sm font-medium text-slate-200 mb-1">
+            Email address
+        </label>
+        <input
+            id="reporterEmail"
+            name="reporterEmail"
+            type="email"
+            required
+            maxlength="320"
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full rounded-lg bg-slate-900 border border-slate-700 text-slate-100 p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            data-testid="fault-email"
+        />
+    </div>
+
+    <div class="mb-4">
+        <label for="category" class="block text-sm font-medium text-slate-200 mb-1">
+            Fault category
+        </label>
+        <select
+            id="category"
+            name="category"
+            required
+            class="w-full rounded-lg bg-slate-900 border border-slate-700 text-slate-100 p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            data-testid="fault-category"
+        >
+            <option value="" disabled selected>Choose a category</option>
+            {FAULT_CATEGORIES.map((category) => <option value={category}>{category}</option>)}
+        </select>
+    </div>
+
+    <div class="mb-4">
+        <label for="description" class="block text-sm font-medium text-slate-200 mb-1">
+            What did you observe?
+        </label>
+        <textarea
+            id="description"
+            name="description"
+            rows="4"
+            required
+            maxlength="2000"
+            class="w-full rounded-lg bg-slate-900 border border-slate-700 text-slate-100 p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            data-testid="fault-description"
+        ></textarea>
+    </div>
+
+    <div class="mb-4">
+        <label for="reference" class="block text-sm font-medium text-slate-200 mb-1">
+            Where exactly? <span class="text-slate-400">(optional)</span>
+        </label>
+        <input
+            id="reference"
+            name="reference"
+            type="text"
+            maxlength="500"
+            placeholder="e.g. emergency niche 14, north tube"
+            class="w-full rounded-lg bg-slate-900 border border-slate-700 text-slate-100 p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            data-testid="fault-reference"
+        />
+    </div>
+
+    <button
+        type="submit"
+        class="inline-flex items-center justify-center rounded-lg font-medium bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none"
+        data-testid="fault-submit"
+    >
+        Submit fault report
+    </button>
+</form>

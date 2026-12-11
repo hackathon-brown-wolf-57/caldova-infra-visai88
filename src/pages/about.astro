@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+export const prerender = true;
+---
+
+<Layout title="About Caldova Infra">
+  <div class="py-12 max-w-2xl">
+    <h1 class="text-3xl font-bold text-slate-100 mb-2">About Caldova Infra</h1>
+    <p class="text-lg text-slate-300 mb-6">Remote monitoring for vital infrastructure.</p>
+
+    <p class="text-slate-400 mb-6">
+      Caldova Infra operates and maintains the technical installations of a
+      regional network of tunnels, bridges, locks, pumping stations, and
+      storm-surge barriers. Our control room watches every asset around the
+      clock, and our engineers combine live sensor data with inspection results
+      to plan maintenance before something fails.
+    </p>
+
+    <p class="text-slate-400">
+      Many of our assets are designated vital infrastructure. Changes to their
+      control software follow a strict change process: every requirement is
+      traced to a test, every test produces evidence, and a responsible engineer
+      signs off before anything goes live.
+    </p>
+  </div>
+</Layout>

@@ -1,0 +1,46 @@
+---
+import type { Asset } from '../types/asset';
+import Tag from './Tag.astro';
+import { formatInspectionDate, statusTagColor } from '../lib/assets';
+
+interface Props {
+    asset: Asset;
+}
+
+const { asset } = Astro.props;
+---
+
+<a
+    href={`/assets/${asset.slug}`}
+    class="group block bg-slate-800/60 backdrop-blur-sm rounded-xl overflow-hidden shadow-lg border border-slate-700/50 hover:border-blue-500/50 hover:shadow-blue-500/10 hover:shadow-xl transition-all duration-300 hover:translate-y-[-6px]"
+    data-testid="asset-card"
+    data-asset-id={asset.slug}
+    data-type={asset.type}
+    data-status={asset.status}
+>
+    <div class="p-6">
+        <h3
+            class="text-xl font-semibold text-slate-100 mb-2 group-hover:text-blue-400 transition-colors"
+            data-testid="asset-title"
+        >
+            {asset.name}
+        </h3>
+
+        <div class="flex flex-wrap gap-2 mb-3">
+            <Tag color="blue" data-testid="asset-type">{asset.type}</Tag>
+            <Tag color={statusTagColor(asset.status)} data-testid="asset-status">{asset.status}</Tag>
+            {asset.vital && <Tag color="slate">Vital</Tag>}
+        </div>
+
+        <p class="text-slate-400 mb-4 text-sm line-clamp-3" data-testid="asset-summary">
+            {asset.summary}
+        </p>
+
+        <div class="flex items-center justify-end text-sm">
+            <span class="text-blue-400 font-medium">View asset →</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-400">
+            Last inspected {formatInspectionDate(asset.lastInspection)}
+        </p>
+    </div>
+</a>

@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Tag from '../../components/Tag.astro';
+import FaultReportForm from '../../components/FaultReportForm.astro';
+import { formatInspectionDate, statusTagColor } from '../../lib/assets';
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+    const entries = await getCollection('assets');
+    return entries.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry },
+    }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const asset = entry.data;
+const { Content } = await render(entry);
+---
+
+<Layout title={`${asset.name} — Caldova Infra`}>
+  <article class="py-8 max-w-3xl">
+    <a href="/" class="text-sm text-blue-400 hover:underline">← All assets</a>
+
+    <h1 class="text-3xl font-bold text-slate-100 mt-4 mb-3" data-testid="asset-detail-title">
+      {asset.name}
+    </h1>
+
+    <div class="flex flex-wrap gap-2 mb-4">
+      <Tag color="blue">{asset.type}</Tag>
+      <Tag color={statusTagColor(asset.status)}>{asset.status}</Tag>
+      {asset.vital && <Tag color="slate">Vital</Tag>}
+    </div>
+
+    <p class="text-slate-400 mb-1">{asset.location}</p>
+    <p class="text-xs text-slate-400 mb-8">
+      Last inspected {formatInspectionDate(asset.lastInspection)}
+    </p>
+
+    <div class="prose prose-invert max-w-none text-slate-300 space-y-4">
+      <Content />
+    </div>
+
+    <FaultReportForm assetId={entry.id} />
+  </article>
+</Layout>
